@@ -1,0 +1,185 @@
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Puzzle Algebraico</title>
+    <style>
+      :root {
+        --blanco: #ffffff;
+        --oscuro: #212121;
+        --primario: rgb(11, 255, 7);
+        --secundario: #2303f5;
+        --gris: #c5c5c5;
+        --grisClaro: #dfe9f3;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #9bf3b3;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h1 {
+        margin-top: 100px;
+        color: #2c3e50;
+      }
+
+      #board {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .card {
+        background-color: #ecf0f1;
+        border: 2px solid #3498db;
+        border-radius: 8px;
+        padding: 15px 20px;
+        cursor: pointer;
+        font-size: 18px;
+        width: 150px;
+        transition: background-color 0.3s;
+      }
+
+      .matched {
+        color: white;
+        cursor: default;
+      }
+
+      #message,
+      #score {
+        margin-top: 20px;
+        font-size: 20px;
+        color: var(--oscuro);
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🧩 Puzzle Algebraico</h1>
+    <p>Empareja las ecuaciones con su solución</p>
+    <div id="board"></div>
+    <div id="message"></div>
+    <div id="score">Puntos: 0</div>
+
+    <script>
+      let level = 1;
+      let score = 0;
+      let selected = [];
+      let cards = [];
+      const board = document.getElementById("board");
+      const messageEl = document.getElementById("message");
+      const scoreEl = document.getElementById("score");
+
+      const colors = [
+        "#e74c3c",
+        "#9b59b6",
+        "#f1c40f",
+        "#1abc9c",
+        "#e67e22",
+        "#2ecc71",
+        "#34495e",
+      ];
+      let colorIndex = 0;
+
+      const allPairs = [
+        { eq: "2x = 10", sol: "x = 5" },
+        { eq: "x + 3 = 7", sol: "x = 4" },
+        { eq: "6 = 3x", sol: "x = 2" },
+        { eq: "x - 5 = 0", sol: "x = 5" },
+        { eq: "4x = 20", sol: "x = 5" },
+        { eq: "x / 2 = 3", sol: "x = 6" },
+        { eq: "x - 2 = 6", sol: "x = 8" },
+        { eq: "3x + 1 = 10", sol: "x = 3" },
+        { eq: "x + x = 10", sol: "x = 5" },
+        { eq: "7 = x - 1", sol: "x = 8" },
+      ];
+
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+      }
+
+      function createBoard() {
+        board.innerHTML = "";
+        cards = [];
+        selected = [];
+        messageEl.textContent = "";
+        let currentPairs = allPairs.slice(0, level + 2); // aumenta dificultad
+
+        currentPairs.forEach((pair, index) => {
+          cards.push({ text: pair.eq, type: "eq", id: index });
+          cards.push({ text: pair.sol, type: "sol", id: index });
+        });
+
+        shuffle(cards);
+
+        cards.forEach((card, i) => {
+          const div = document.createElement("div");
+          div.className = "card";
+          div.textContent = card.text;
+          div.dataset.index = i;
+          div.addEventListener("click", () => handleClick(i));
+          board.appendChild(div);
+        });
+      }
+
+      function handleClick(index) {
+        const cardEl = document.querySelectorAll(".card")[index];
+        if (cardEl.classList.contains("matched") || selected.includes(index))
+          return;
+
+        cardEl.style.backgroundColor = "#dfe6e9";
+        selected.push(index);
+
+        if (selected.length === 2) {
+          const [i1, i2] = selected;
+          const card1 = cards[i1];
+          const card2 = cards[i2];
+
+          if (card1.id === card2.id && card1.type !== card2.type) {
+            const color = colors[colorIndex % colors.length];
+            colorIndex++;
+
+            [i1, i2].forEach((i) => {
+              const el = document.querySelectorAll(".card")[i];
+              el.classList.add("matched");
+              el.style.backgroundColor = color;
+            });
+
+            checkWin();
+          } else {
+            setTimeout(() => {
+              [i1, i2].forEach((i) => {
+                document.querySelectorAll(".card")[i].style.backgroundColor =
+                  "";
+              });
+            }, 700);
+          }
+          selected = [];
+        }
+      }
+
+      function checkWin() {
+        const matched = document.querySelectorAll(".matched");
+        if (matched.length === cards.length) {
+          score += 10;
+          level++;
+          scoreEl.textContent = `Puntos: ${score}`;
+          messageEl.textContent =
+            "🎉 ¡Puzzle completado! Cargando siguiente nivel...";
+          setTimeout(() => {
+            createBoard();
+          }, 1500);
+        }
+      }
+
+      createBoard();
+    </script>
+  </body>
+</html>

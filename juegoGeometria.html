@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Aventura de Figuras</title>
+    <style>
+      :root {
+        --blanco: #ffffff;
+        --oscuro: #212121;
+        --primario: rgb(11, 255, 7);
+        --secundario: #2303f5;
+        --gris: #c5c5c5;
+        --grisClaro: #dfe9f3;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to bottom right, #2a7af2, #9bf3b3);
+        margin: 0;
+        padding: 20px;
+      }
+      h1 {
+        margin-top: 90px;
+        color: var(--blanco);
+      }
+      #game-area {
+        position: relative;
+        width: 600px;
+        height: 400px;
+        margin: 20px auto;
+        background: #fff;
+        border: 2px solid #2980b9;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .figure {
+        position: absolute;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .figure:hover {
+        transform: scale(1.2);
+      }
+      .circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #3498db;
+      }
+      .square {
+        width: 50px;
+        height: 50px;
+        background-color: #e67e22;
+      }
+      .triangle {
+        width: 0;
+        height: 0;
+        border-left: 25px solid transparent;
+        border-right: 25px solid transparent;
+        border-bottom: 50px solid #9b59b6;
+      }
+      .star {
+        font-size: 50px;
+        color: #f39c12;
+        line-height: 1;
+      }
+      .star::before {
+        content: "★";
+      }
+      .rhombus {
+        width: 40px;
+        height: 40px;
+        background: #2ecc71;
+        transform: rotate(45deg);
+      }
+      .trap {
+        width: 50px;
+        height: 50px;
+        background: #2c3e50;
+        border-radius: 10px;
+      }
+
+      #score,
+      #timer {
+        font-size: 22px;
+        color: #2c3e50;
+        margin-top: 10px;
+      }
+
+      #message {
+        font-size: 18px;
+        color: #27ae60;
+        margin-top: 10px;
+        min-height: 24px;
+      }
+
+      #controls {
+        margin-top: 15px;
+      }
+
+      button {
+        padding: 10px 20px;
+        background-color: #2980b9;
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin: 5px;
+      }
+
+      button:hover {
+        background-color: #1f6391;
+      }
+
+      button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🟦 Aventura de Figuras</h1>
+    <p>Haz clic en las figuras correctas. ¡Evita las trampas! ⛔</p>
+    <div id="score">Puntos: 0</div>
+    <div id="timer">Tiempo restante: 60s</div>
+    <div id="game-area"></div>
+    <div id="message"></div>
+    <div id="controls">
+      <button id="start-btn">Iniciar Juego</button>
+      <button id="pause-btn" disabled>Pausar</button>
+    </div>
+
+    <script>
+      const gameArea = document.getElementById("game-area");
+      const scoreEl = document.getElementById("score");
+      const messageEl = document.getElementById("message");
+      const startBtn = document.getElementById("start-btn");
+      const pauseBtn = document.getElementById("pause-btn");
+      const timerEl = document.getElementById("timer");
+
+      let score = 0;
+      let timeLeft = 60;
+      let gameInterval;
+      let timerInterval;
+      let spawnInterval = 1500;
+      let maxFigures = 5;
+      let paused = false;
+      let trapsTouched = 0;
+      const trapLimit = 3;
+
+      const figureTypes = ["circle", "square", "triangle", "star", "rhombus"];
+      const trapChance = 0.2; // 20% probabilidad de figura trampa
+
+      function randomPosition() {
+        const x = Math.random() * (gameArea.clientWidth - 60);
+        const y = Math.random() * (gameArea.clientHeight - 60);
+        return { x, y };
+      }
+
+      function createFigure() {
+        if (gameArea.children.length >= maxFigures) return;
+
+        const isTrap = Math.random() < trapChance;
+        const figure = document.createElement("div");
+
+        if (isTrap) {
+          figure.classList.add("figure", "trap");
+        } else {
+          const type =
+            figureTypes[Math.floor(Math.random() * figureTypes.length)];
+          figure.classList.add("figure", type);
+        }
+
+        const pos = randomPosition();
+        figure.style.left = pos.x + "px";
+        figure.style.top = pos.y + "px";
+
+        figure.addEventListener("click", () => {
+          gameArea.removeChild(figure);
+
+          if (figure.classList.contains("trap")) {
+            trapsTouched++;
+            score = Math.max(0, score - 1);
+            messageEl.textContent = `¡Oh no! Era una trampa. Intentos fallidos: ${trapsTouched} ❌`;
+
+            if (trapsTouched >= trapLimit) {
+              endGame(`😢 ¡Perdiste! Tocaste ${trapLimit} trampas`);
+            }
+          } else {
+            score++;
+            messageEl.textContent = "¡Muy bien! 🎉";
+          }
+
+          scoreEl.textContent = `Puntos: ${score}`;
+
+          if (score > 0 && score % 10 === 0) {
+            if (spawnInterval > 500) spawnInterval -= 200;
+            if (maxFigures < 15) maxFigures++;
+            clearInterval(gameInterval);
+            if (!paused) gameInterval = setInterval(gameLoop, spawnInterval);
+            messageEl.textContent = "Nivel aumentado! 🚀";
+          }
+        });
+
+        gameArea.appendChild(figure);
+      }
+
+      function gameLoop() {
+        if (!paused) createFigure();
+      }
+
+      function updateTimer() {
+        if (!paused) {
+          timeLeft--;
+          timerEl.textContent = `Tiempo restante: ${timeLeft}s`;
+          if (timeLeft <= 0) {
+            endGame(`⏱️ ¡Tiempo terminado! Puntaje final: ${score}`);
+          }
+        }
+      }
+
+      function endGame(finalMessage) {
+        clearInterval(timerInterval);
+        clearInterval(gameInterval);
+        messageEl.textContent = finalMessage;
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+        pauseBtn.textContent = "Pausar";
+        startBtn.textContent = "Reiniciar Juego";
+      }
+
+      function startGame() {
+        score = 0;
+        timeLeft = 60;
+        trapsTouched = 0;
+        spawnInterval = 1500;
+        maxFigures = 5;
+        scoreEl.textContent = `Puntos: ${score}`;
+        timerEl.textContent = `Tiempo restante: ${timeLeft}s`;
+        messageEl.textContent = "";
+        gameArea.innerHTML = "";
+        paused = false;
+        clearInterval(gameInterval);
+        clearInterval(timerInterval);
+        gameInterval = setInterval(gameLoop, spawnInterval);
+        timerInterval = setInterval(updateTimer, 1000);
+        startBtn.disabled = true;
+        pauseBtn.disabled = false;
+        pauseBtn.textContent = "Pausar";
+      }
+
+      function togglePause() {
+        paused = !paused;
+        pauseBtn.textContent = paused ? "Reanudar" : "Pausar";
+      }
+
+      startBtn.addEventListener("click", startGame);
+      pauseBtn.addEventListener("click", togglePause);
+    </script>
+  </body>
+</html>

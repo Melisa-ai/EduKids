@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluación de alumnos</title>
+    <link rel="stylesheet" href="evaluacionAlumnos.css" />
+  </head>
+  <body>
+    <nav>
+      <h1>Comunidad de aprendizaje para niños de primaria</h1>
+      <a href="#">Inicio</a>
+      <a href="#">Inicio de sesión</a>
+      <a href="#">Registrarse</a>
+      <a href="#">Menú de Funciones</a>
+    </nav>
+
+    <div class="menu-icon" id="menuIcon">&#9776;</div>
+
+    <div class="sidebar" id="sidebar">
+      <h3>BIENVENIDOS</h3>
+      <ul>
+        <li><a href="#informacion">Información</a></li>
+        <li><a href="#perfil">Perfil</a></li>
+        <li><a href="agregarLecciones.html">Lecciones</a></li>
+        <li><a href="Minijuegos.html">Juegos</a></li>
+        <li><a href="progreso.html">Progreso</a></li>
+        <li><a href="evaluacionAlumnos.html">Evaluación</a></li>
+        <li><a href="#cerrar">Cerrar sesión</a></li>
+      </ul>
+    </div>
+
+    <div class="content">
+      <h2>Evaluacion de alumnos</h2>
+    </div>
+
+    <div class="evaluacion-container">
+      <div class="tabla-contenedorEvaluacion">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre del alumno</th>
+              <th>Lecciones</th>
+              <th>Juegos</th>
+              <th>Calificación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="oscuro">Sofía Martinez López</td>
+              <td class="azul">5/9</td>
+              <td class="oscuro">2/6</td>
+              <td class="azul">
+                <input
+                  type="number"
+                  class="input-calificacion"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value="5.5"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td class="oscuro">Carlos Gómez Ramirez</td>
+              <td class="azul">4/9</td>
+              <td class="oscuro">1/6</td>
+              <td class="azul">
+                <input
+                  type="number"
+                  class="input-calificacion"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value="4.5"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td class="oscuro">Maria Fernández Torres</td>
+              <td class="azul">9/9</td>
+              <td class="oscuro">6/6</td>
+              <td class="azul">
+                <input
+                  type="number"
+                  class="input-calificacion"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value="10"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td class="oscuro">Diego López Hernández</td>
+              <td class="azul">8/9</td>
+              <td class="oscuro">5/6</td>
+              <td class="azul">
+                <input
+                  type="number"
+                  class="input-calificacion"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value="9"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td class="oscuro">Ana Hernández Morales</td>
+              <td class="azul">8/9</td>
+              <td class="oscuro">5/6</td>
+              <td class="azul">
+                <input
+                  type="number"
+                  class="input-calificacion"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value="9"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td class="oscuro">Luis Torres García</td>
+              <td class="azul">7/9</td>
+              <td class="oscuro">4/6</td>
+              <td class="azul">
+                <input
+                  type="number"
+                  class="input-calificacion"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value="8"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td class="oscuro">Camila Ramirez Sanchez</td>
+              <td class="azul">9/9</td>
+              <td class="oscuro">6/6</td>
+              <td class="azul">
+                <input
+                  type="number"
+                  class="input-calificacion"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value="10"
+                />
+              </td>
+            </tr>
+            <tr>
+              <td class="oscuro">Javier Morales Pérez</td>
+              <td class="azul">9/9</td>
+              <td class="oscuro">6/6</td>
+              <td class="azul">
+                <input
+                  type="number"
+                  class="input-calificacion"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value="10"
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="botones-evaluacion">
+          <button class="btn-enviar">Enviar calificación</button>
+          <button class="btn-enviar-todos">Enviar a todos</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // script.js integrado
+      const menuIcon = document.getElementById("menuIcon");
+      const sidebar = document.getElementById("sidebar");
+
+      menuIcon.addEventListener("click", () => {
+        sidebar.classList.toggle("visible");
+      });
+    </script>
+  </body>
+</html>

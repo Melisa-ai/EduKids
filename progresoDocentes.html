@@ -1,0 +1,98 @@
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Progreso Lista de alumnos</title>
+    <link rel="stylesheet" href="progresoDocentes.css" />
+  </head>
+  <body>
+    <nav>
+      <h1>Comunidad de aprendizaje para niños de primaria</h1>
+      <a href="#">Inicio</a>
+      <a href="#">Inicio de sesión</a>
+      <a href="#">Registrarse</a>
+      <a href="#">Menú de Funciones</a>
+    </nav>
+
+    <div class="menu-icon" id="menuIcon">&#9776;</div>
+
+    <div class="sidebar" id="sidebar">
+      <h3>BIENVENIDOS</h3>
+      <ul>
+        <li><a href="#informacion">Información</a></li>
+        <li><a href="#perfil">Perfil</a></li>
+        <li><a href="agregarLecciones.html">Lecciones</a></li>
+        <li><a href="Minijuegos.html">Juegos</a></li>
+        <li><a href="progreso.html">Progreso</a></li>
+        <li><a href="#evaluacion">Evaluación</a></li>
+        <li><a href="#cerrar">Cerrar sesión</a></li>
+      </ul>
+    </div>
+
+    <div class="contenedor-subtitulo">
+      <img src="/img/alumnos.jpg" alt="logoProg" class="logoProgreso" />
+      <div class="header-progreso">
+        <h2>Progresos</h2>
+        <h3 class="lista-alumnos">Lista de alumnos</h3>
+      </div>
+      <img src="/img/alumnos.jpg" alt="logoProg" class="logoProgreso" />
+    </div>
+
+    <main class="contenedorBotones">
+      <div class="nombreAlumnos">
+        <button
+          type="button"
+          class="botonNombresPar"
+          onclick="window.location.href = 'progreso.html';"
+        >
+          <span>Sofía Martínez López</span>
+        </button>
+        <button
+          type="button"
+          class="botonNombresImpar"
+          onclick="window.location.href = 'progreso.html';"
+        >
+          <span>Carlos Gómez Ramirez</span>
+        </button>
+        <button
+          type="button"
+          class="botonNombresPar"
+          onclick="window.location.href = 'progreso.html';"
+        >
+          <span>María Fernanda Torres</span>
+        </button>
+        <button
+          type="button"
+          class="botonNombresImpar"
+          onclick="window.location.href = 'progreso.html';"
+        >
+          <span>Diego López Morales</span>
+        </button>
+        <button
+          type="button"
+          class="botonNombresPar"
+          onclick="window.location.href = 'progreso.html';"
+        >
+          <span>Ana Hernández Morales</span>
+        </button>
+        <button
+          type="button"
+          class="botonNombresImpar"
+          onclick="window.location.href = 'progreso.html';"
+        >
+          <span>Luis Torres García</span>
+        </button>
+      </div>
+    </main>
+
+    <script>
+      // script.js integrado
+      const menuIcon = document.getElementById("menuIcon");
+      const sidebar = document.getElementById("sidebar");
+
+      menuIcon.addEventListener("click", () => {
+        sidebar.classList.toggle("visible");
+      });
+    </script>
+  </body>
+</html>

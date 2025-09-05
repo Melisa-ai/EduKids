@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pájaros Repartidores</title>
+    <link rel="stylesheet" href="juegoDivision.css" />
+  </head>
+  <body>
+    <h1>🐦 Pájaros Repartidores</h1>
+    <p>Reparte los gusanos entre los nidos según la división.</p>
+    <div>
+      <label>Total de gusanos:</label>
+      <input type="number" id="totalWorms" value="12" min="1" max="100" />
+      <label>Nidos:</label>
+      <input type="number" id="nestsCount" value="3" min="1" max="10" />
+      <button onclick="startGame()">Iniciar</button>
+    </div>
+
+    <div id="wormArea"></div>
+    <div id="game"></div>
+    <div id="message"></div>
+
+    <div class="puntos">Puntos: <span id="puntos">0</span></div>
+
+    <script src="juegoDivision.js"></script>
+  </body>
+</html>

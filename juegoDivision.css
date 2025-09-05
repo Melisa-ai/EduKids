@@ -1,0 +1,73 @@
+:root {
+    --blanco: #ffffff;
+    --oscuro: #212121;
+    --primario: rgb(11, 255, 7);
+    --secundario: #2303f5;
+    --gris: #c5c5c5;
+    --grisClaro: #DFE9F3;
+}
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #2a7af2;
+  margin: 0;
+  padding: 0;
+  font-weight: bold;
+}
+
+h1 {
+  color: var(--blanco);
+  margin-top: 100px;
+}
+
+#game {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.nest {
+  width: 200px;
+  height: 200px;
+  margin: 10px;
+  border: 3px solid var(--primario);
+  border-radius: 50%;
+  background-color: var(--gris);
+  position: relative;
+}
+
+.worm {
+  width: 30px;
+  height: 30px;
+  background-color: #fbc02d;
+  border-radius: 50%;
+  position: absolute;
+  cursor: grab;
+}
+
+#wormArea {
+  margin: 20px;
+  min-height: 60px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #00796b;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#message {
+  font-size: 18px;
+  margin-top: 15px;
+  color: #004d40;
+}
+.puntos {
+  margin-top: 20px;
+  font-size: 20px;
+}

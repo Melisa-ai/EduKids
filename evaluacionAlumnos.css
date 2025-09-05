@@ -1,0 +1,212 @@
+:root {
+  --blanco: #ffffff;
+  --oscuro: #212121;
+  --primario: rgb(11, 255, 7);
+  --secundario: #2303f5;
+  --gris: #c5c5c5;
+  --grisClaro: #DFE9F3;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+nav {
+  background-color: var(--secundario);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+}
+
+nav h1 {
+  color: var(--blanco);
+  font-size: 1.2rem;
+}
+
+nav a {
+  color: var(--blanco);
+  text-decoration: none;
+  margin: 0 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+nav a:hover {
+  background-color: var(--primario);
+  color: var(--oscuro);
+}
+
+.menu-icon {
+  font-size: 40px;
+  cursor: pointer;
+  padding: 15px;
+}
+
+.sidebar {
+  background-color: var(--blanco);
+  font-weight: bold;
+  padding: 15.5px;
+  width: 200px;
+  position: fixed;
+  height: 100%;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 999;
+}
+
+.sidebar.visible {
+  transform: translateX(0);
+}
+
+.sidebar h3 {
+  margin: 0 0 10px 0;
+  text-align: center;
+  font-size: 25px;
+  padding: 1rem;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.sidebar h3:hover {
+  cursor: pointer;
+}
+
+.sidebar ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.sidebar ul li a {
+  display: block;
+  padding: 10px;
+  color: var(--oscuro);
+  text-decoration: none;
+  background-color: var(--gris);
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+  background-color: var(--grisClaro);
+}
+.content {
+    margin-left: 150px;
+    padding: 20px;
+}
+.content h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+}
+.evaluacion-container {
+  margin-left: 220px;
+  padding: 20px;
+  margin-right: 55px;
+}
+.tabla-contenedorEvaluacion {
+  background-color: var(--primario);
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra exterior */
+}
+.tabla-contenedorEvaluacion table {
+  border-collapse: separate; /* Necesario para border-spacing */
+  border-spacing: 15 10px; /* 15px de espacio vertical entre filas */
+  width: 100%;
+  text-align: center;
+}
+
+.oscuro, .azul {
+  padding: 12px 15px;
+  margin: 0; /* Elimina márgenes que no funcionan en td */
+  display: table-cell; /* Mantiene el comportamiento de tabla */
+  min-width: 100px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Opcional: sombra suave */
+}
+.tabla-contenedorEvaluacion th {
+  color: black;
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+.tabla-contenedorEvaluacion td {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  transition: transform 0.2s;
+}
+.tabla-contenedorEvaluacion td:hover {
+  transform: translateY(-2px); /* Levanta ligeramente la celda */
+}
+
+table {
+  table-layout: fixed;
+}
+.oscuro {
+  background-color: var(--oscuro);
+  color: white;
+}
+td.oscuro{
+  word-wrap: break-word;
+}
+.azul {
+  background-color: var(--secundario);
+  color: white;
+}
+td.azul{
+  word-wrap: break-word;
+}
+
+/* Estilos para botones */
+.botones-evaluacion {
+  display: flex;
+  gap: 28px;
+  margin-top: 50px;
+  margin-left: 300px;
+}
+
+.btn-enviar, .btn-enviar-todos {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  background-color: var(--oscuro);
+  color: var(--blanco);
+  font-size: 16px;
+  width: 250px;
+}
+
+/*.btn-enviar {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.btn-enviar-todos {
+  background-color: #2196F3;
+  color: white;
+}*/
+
+.btn-enviar:hover {
+  background-color: var(--gris);
+}
+
+.btn-enviar-todos:hover {
+  background-color: var(--gris);
+}
+.input-calificacion {
+  font-weight: bold;
+  width: 60px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 14px;
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Progreso del Alumno</title>
+    <link rel="stylesheet" href="progresoDocenteRelacionEstudiante.css" />
+  </head>
+  <body>
+    <nav>
+      <h1>Comunidad de aprendizaje para niños de primaria</h1>
+      <a href="#">Inicio</a>
+      <a href="#">Inicio de sesión</a>
+      <a href="#">Registrarse</a>
+      <a href="#">Menú de Funciones</a>
+    </nav>
+
+    <div class="menu-icon" id="menuIcon">&#9776;</div>
+
+    <div class="sidebar" id="sidebar">
+      <h3>BIENVENIDOS</h3>
+      <ul>
+        <li><a href="#informacion">Información</a></li>
+        <li><a href="#perfil">Perfil</a></li>
+        <li><a href="agregarLecciones.html">Lecciones</a></li>
+        <li><a href="Minijuegos.html">Juegos</a></li>
+        <li><a href="progreso.html">Progreso</a></li>
+        <li><a href="evaluacionAlumnos.html">Evaluación</a></li>
+        <li><a href="#cerrar">Cerrar sesión</a></li>
+      </ul>
+    </div>
+
+    <div class="content">
+      <div class="header-progreso">
+        <h2>Progreso del Alumno</h2>
+        <h3 class="alumno-info">Nombre del alumno: Sofía Martínez López</h3>
+      </div>
+      <div class="boton-evaluar">
+        <button
+          class="btn-evaluar"
+          onclick="window.location.href='evaluacionAlumnos.html'"
+        >
+          Evaluar
+        </button>
+      </div>
+    </div>
+
+    <div class="progreso-container">
+      <!-- Lecciones -->
+      <div class="tabla-contenedor lecciones">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre de la lección</th>
+              <th>Estado</th>
+              <th>Cronograma</th>
+              <th>Total de actividades</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="oscuro">Lección 1</td>
+              <td class="estado detenido">Detenido</td>
+              <td><div class="cronograma-barra"></div></td>
+              <td class="oscuro">4</td>
+            </tr>
+            <tr>
+              <td class="oscuro">Lección 2</td>
+              <td class="estado completado">Completado</td>
+              <td><div class="cronograma-barra"></div></td>
+              <td class="oscuro">5</td>
+            </tr>
+            <tr>
+              <td class="oscuro">Lección 3</td>
+              <td class="estado completado">Completado</td>
+              <td><div class="cronograma-barra"></div></td>
+              <td class="oscuro">2</td>
+            </tr>
+            <tr>
+              <td class="oscuro">Lección 4</td>
+              <td class="estado en-curso">En curso</td>
+              <td><div class="cronograma-barra"></div></td>
+              <td class="oscuro">4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Minijuegos -->
+      <div class="tabla-contenedor minijuegos">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre del minijuego</th>
+              <th>Estado</th>
+              <th>Cronograma</th>
+              <th>Total de actividades</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="oscuro">Juego de sumas</td>
+              <td class="estado detenido">Detenido</td>
+              <td><div class="cronograma-barra"></div></td>
+              <td class="oscuro">4</td>
+            </tr>
+            <tr>
+              <td class="oscuro">Juego de restas</td>
+              <td class="estado completado">Completado</td>
+              <td><div class="cronograma-barra"></div></td>
+              <td class="oscuro">5</td>
+            </tr>
+            <tr>
+              <td class="oscuro">Juego de algebras</td>
+              <td class="estado completado">Completado</td>
+              <td><div class="cronograma-barra"></div></td>
+              <td class="oscuro">2</td>
+            </tr>
+            <tr>
+              <td class="oscuro">Juego de geometría</td>
+              <td class="estado en-curso">En curso</td>
+              <td><div class="cronograma-barra"></div></td>
+              <td class="oscuro">4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      // script.js integrado
+      const menuIcon = document.getElementById("menuIcon");
+      const sidebar = document.getElementById("sidebar");
+
+      menuIcon.addEventListener("click", () => {
+        sidebar.classList.toggle("visible");
+      });
+    </script>
+  </body>
+</html>

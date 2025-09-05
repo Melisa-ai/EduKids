@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juego de multiplicación</title>
+    <link rel="stylesheet" href="juegoMultiplicacion.css" />
+  </head>
+  <body>
+    <div class="juego-container">
+      <h1>Tiro al blanco: Multiplicaciones</h1>
+      <div id="pregunta" class="pregunta"></div>
+
+      <div class="dianas">
+        <div class="diana" onclick="verificarRespuesta(this)"></div>
+        <div class="diana" onclick="verificarRespuesta(this)"></div>
+        <div class="diana" onclick="verificarRespuesta(this)"></div>
+      </div>
+
+      <div class="puntos">Puntos: <span id="puntos">0</span></div>
+    </div>
+
+    <script src="juegoMultiplicacion.js"></script>
+  </body>
+</html>
